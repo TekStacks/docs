@@ -1,0 +1,11 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "HELP_SELF_HOSTING=1 node .vitepress/help.mjs dev",
+        "build": "HELP_SELF_HOSTING=1 node .vitepress/help.mjs build"
+    },
+    "devDependencies": {
+        "vitepress": "1.6.3"
+    }
+}
