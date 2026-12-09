@@ -4,6 +4,12 @@ title: TekStacks documentation
 
 TekStacks keeps track of your IT: every piece of equipment and who has it, the documentation that explains how things are set up, your network, your software and renewals, and the people who use it all. These guides show you how to use each part.
 
+<!-- community -->
+## Install
+
+[Docker compose](self-hosting/docker-compose.md) is the quickest way to install TekStacks, and [Bare metal](self-hosting/bare-metal.md) runs it without containers. [Self-hosting](self-hosting/index.md) lists what you need first and covers HTTPS, mail, updates and backups.
+
+<!-- /community -->
 ## Start here
 
 New to TekStacks? [Getting started](getting-started/index.md) walks you through <!-- cloud -->signing up, <!-- /cloud -->signing in, inviting your team and finding your way around.

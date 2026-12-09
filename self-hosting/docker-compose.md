@@ -7,21 +7,41 @@ Install TekStacks Community with its Docker compose stack: one image runs TekSta
 ## Requirements
 
 - A Linux server with Docker Engine and the Compose plugin.
-- The buildx plugin, which Compose builds the image with (the `docker-buildx-plugin` package from Docker, or `docker-buildx` from your distribution). Without it, `docker compose up -d` warns `Docker Compose is configured to build using Bake, but buildx isn't installed` and builds the image the older way. The warning is harmless; installing buildx makes it go away.
-- Ports 80 and 443 free on the server, for HTTPS, and port 8080 for the installer. Each can be another port you choose (see [Settings](#settings)).
+- Ports 80 and 443 free on the server, for HTTPS, and port 8080 for the installer. Each can be another port you choose (see [Settings](#settings)). Behind a proxy that holds 80 and 443 on the same server, TekStacks leaves them alone: see [HTTPS and certificates](https.md#none-behind-a-proxy).
 
 ## Start the stack
 
-Get the TekStacks code, copy the stack's settings template to `.env`, then start the stack from the TekStacks folder:
+The install is three files from the [latest release](https://github.com/TekStacks/TekStacks/releases/latest): `compose.yaml`, the stack, `compose.https.yaml`, which publishes ports 80 and 443 for TekStacks' own HTTPS, and `compose.env.example`, a template of its settings. Nothing else is needed on the server: no git and no build.
+
+This guide keeps the stack's files in `/opt/tekstacks` and the data in `/srv/tekstacks`, so code and data are apart and the data folder is the one to back up. Make the stack's folder, download the three files into it and copy the template to `.env`:
 
 ```sh
-git clone --recurse-submodules <the TekStacks repository> tekstacks
-cd tekstacks
+sudo mkdir -p /opt/tekstacks
+sudo chown "$USER" /opt/tekstacks
+cd /opt/tekstacks
+curl -fsSLO https://github.com/TekStacks/TekStacks/releases/latest/download/compose.yaml
+curl -fsSLO https://github.com/TekStacks/TekStacks/releases/latest/download/compose.https.yaml
+curl -fsSLO https://github.com/TekStacks/TekStacks/releases/latest/download/compose.env.example
 cp compose.env.example .env
+```
+
+Open `.env` and set the data root:
+
+```sh
+TEKSTACKS_DATA=/srv/tekstacks
+```
+
+The stack makes the folder on its first start. To try TekStacks out quickly, leave `TEKSTACKS_DATA` unset: the data goes in a `data` folder beside `compose.yaml`.
+
+Then start the stack:
+
+```sh
 docker compose up -d
 ```
 
-The first start builds the image, which takes a few minutes. Then read the app's log:
+The first start downloads the image, `ghcr.io/tekstacks/tekstacks` at the version of the release the files came from. `compose.yaml` names that version, so nothing changes on your server until you download a newer release's `compose.yaml`. To install an older release, download its files from `https://github.com/TekStacks/TekStacks/releases/download/v<version>/` instead.
+
+Read the app's log:
 
 ```sh
 docker compose logs app
@@ -69,7 +89,7 @@ Copying the whole data root while the stack is stopped (`docker compose stop`) i
 
 ## Settings
 
-The stack's settings go in `.env`, beside `compose.yaml`. It starts as a copy of `compose.env.example`, which lists each one commented out. Uncomment a line and change it, then run `docker compose up -d` again. Without `.env`, `COMPOSE_PROFILES` is unset, so the stack starts with no bundled MariaDB, Redis or websocket server.
+The stack's settings go in `.env`, beside `compose.yaml`. It starts as a copy of `compose.env.example`, which lists each one commented out. Uncomment a line and change it, then run `docker compose up -d` again. Without `.env`, `COMPOSE_PROFILES` and `COMPOSE_FILE` are unset, so the stack starts with no bundled MariaDB, Redis or websocket server, and does not publish ports 80 and 443.
 
 - `TEKSTACKS_DATA`, default `./data`: The data root, relative to the TekStacks folder or an absolute path.
 - `TEKSTACKS_DB`, default `<data root>/mysql`: Where the bundled MariaDB keeps its files.
@@ -80,6 +100,7 @@ The stack's settings go in `.env`, beside `compose.yaml`. It starts as a copy of
 - `TEKSTACKS_TRUSTED_PROXIES`, unset by default: Until the address is saved, and with None (behind a proxy), the addresses or CIDR ranges your proxy reaches TekStacks from, comma separated. Only they may tell TekStacks the visitor's address and that the visit used HTTPS. Unset, any loopback or private network address may. [HTTPS and certificates](https.md#none-behind-a-proxy) explains it.
 - `TEKSTACKS_HOST_HTTPS_PORT`, default `443`: The server's port for HTTPS once the address is saved. An address without a port gets this one, and the installer refuses an address on any other.
 - `TEKSTACKS_HOST_HTTP_PORT`, default `80`: The server's port for plain HTTP once the address is saved, which redirects to HTTPS.
+- `COMPOSE_FILE`, `compose.yaml:compose.https.yaml` in the template: The compose files the stack runs. `compose.https.yaml` publishes ports 80 and 443; behind a proxy that holds them on the same server, set `COMPOSE_FILE=compose.yaml` ([HTTPS and certificates](https.md#none-behind-a-proxy)). In a source checkout, adding `compose.build.yaml` builds the image instead of downloading it: see [Build from source](#build-from-source).
 - `COMPOSE_PROFILES`, `mariadb,redis,reverb` in the template: Which bundled servers and the websocket server run. `lite` runs MariaDB alone: see [Lite profile](lite-profile.md).
 
 ### Who owns the files
@@ -94,13 +115,37 @@ Keep MariaDB's files on a local disk. **Never put `TEKSTACKS_DB` on an NFS or SM
 
 MariaDB and Redis run in the stack because `COMPOSE_PROFILES` names them. To use a server you already have, take its name out before the first start, for example `COMPOSE_PROFILES=redis` to keep the bundled Redis and use your own MariaDB. Nothing is generated for a server the stack does not run: the installer asks for its details. Without Redis, the installer's Redis step lets you skip it. Neither bundled server is reachable from outside the stack: they publish no port on the server.
 
+### Your own changes to the stack
+
+Keep changes to the stack, such as binding its ports to one address, in a `compose.override.yaml` of your own beside `compose.yaml`, never in `compose.yaml` itself: an update replaces `compose.yaml` and leaves your file alone. With `COMPOSE_FILE` set, Compose reads only the files it lists, so add yours at the end:
+
+```ini
+COMPOSE_FILE=compose.yaml:compose.https.yaml:compose.override.yaml
+```
+
+Then run `docker compose up -d`. [Sharing a server with other sites](sharing-a-server.md#a-private-ip-address-per-site) has an example.
+
 ### A small machine
 
 On a small VM or LXC container, the [lite profile](lite-profile.md) runs TekStacks with no Redis and no websocket server: `docker compose --profile lite up -d`.
 
+## Build from source
+
+To run your own build instead of the published image, for example to change the code, start from a source checkout. Building needs the buildx plugin (the `docker-buildx-plugin` package from Docker, or `docker-buildx` from your distribution); without it, Compose warns `Docker Compose is configured to build using Bake, but buildx isn't installed` and builds the older way.
+
+```sh
+git clone --recurse-submodules https://github.com/TekStacks/TekStacks.git tekstacks
+cd tekstacks
+cp compose.env.example .env
+echo COMPOSE_FILE=compose.yaml:compose.https.yaml:compose.build.yaml >> .env
+docker compose up -d --build
+```
+
+The second `COMPOSE_FILE` line replaces the template's and adds `compose.build.yaml`, which builds the image from the checkout and keeps Compose from downloading it. The first build takes a few minutes; then read the app's log and finish in the browser as above. After changing the code, `docker compose up -d --build` builds and starts it again.
+
 ## Run a command
 
-Run every command from the TekStacks folder, where `compose.yaml` is. From anywhere else, name the file instead: `docker compose -f /path/to/tekstacks/compose.yaml exec app ...`.
+Run every command from the TekStacks folder, where `compose.yaml` is: Compose reads `.env`, and the files `COMPOSE_FILE` lists, from the folder you run it in. From anywhere else, change to it first: `cd /path/to/tekstacks && docker compose exec app ...`.
 
 TekStacks' commands run inside the app container:
 

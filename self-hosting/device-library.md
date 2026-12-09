@@ -2,7 +2,7 @@
 title: Importing the device library
 ---
 
-TekStacks Community starts with no device library: the equipment form, the API and racks know only the device models your company adds. One command imports NetBox's public device type library, about 12,000 device models with their rack faceplates. After the import, every model in it shows on the equipment form, in the API and in racks, alongside the models you added yourself.
+TekStacks Community starts with no device library: the equipment form, the API and racks know only the device models your company adds. One command imports the public device library, about 12,000 device models with their rack faceplates. After the import, every model in it shows on the equipment form, in the API and in racks, alongside the models you added yourself.
 
 TekStacks ships none of the library. The command downloads a pinned release of it from GitHub onto your server and loads it from there.
 
@@ -30,7 +30,7 @@ When it finishes, the command says how many device models it created, updated an
 | --- | --- |
 | `--dry-run` | Downloads the library and counts what the import would create and update, without adding or changing any device model. |
 | `--no-images` | Leaves out the faceplate images. The download is the same size, but the images are not unpacked or stored, so the library takes far less disk space. Racks show each piece of equipment's name instead of its picture. |
-| A path | `catalog:import-library /path/to/devicetype-library` imports a copy of the library you already have, a checkout of NetBox's `devicetype-library` repository, and downloads nothing. |
+| A path | `catalog:import-library /path/to/devicetype-library` imports a copy of the library you already have, such as a checkout of its `devicetype-library` repository on GitHub, and downloads nothing. |
 
 The options combine, so `catalog:import-library --dry-run --no-images` shows what the models alone would add.
 

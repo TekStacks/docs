@@ -149,7 +149,7 @@ Uploads up to 100 MB need PHP to accept them too. In PHP's `php.ini` for FPM, se
 
 ## Mail
 
-The installer then asks for your SMTP server: its host and port, the encryption (STARTTLS, usually on port 587, or SSL/TLS on port 465), a username and password if it needs them, the address TekStacks' mail comes from, and the **From name** people see it come from (your app's name unless you change it). Enter an address under **Send a test message to** and TekStacks saves the settings, then mails it. When the test fails, the settings are still saved and the installer shows why, so you can correct them and save again.
+The installer then asks for your SMTP server: its host and port, the encryption (STARTTLS, usually on port 587, SSL/TLS on port 465, or None for a relay on a trusted internal network), a username and password if it needs them, the address TekStacks' mail comes from, and the **From name** people see it come from (your app's name unless you change it). Enter an address under **Send a test message to** and TekStacks saves the settings, then mails it. When the test fails, the settings are still saved and the installer shows why, so you can correct them and save again.
 
 Choose **Skip, leave mail off** to install without mail. Invites then give you a join link to pass on, and notices land in each person's Inbox. Either way you can change mail later in Settings, or with `php artisan mail:setup`. Both take effect at once: the queue workers restart with the new settings.
 

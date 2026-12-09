@@ -26,8 +26,9 @@ const addresses = selfHosting
         footer: 'Lithium Holdings, LLC dba TekStacks',
     }
 
-// The stacks in order, then the company's own pages.
+// The stacks in order, then the company's own pages. Community leads with installing.
 const core: [string, string][] = [
+    ...(selfHosting ? [['self-hosting', 'Self-hosting'] as [string, string]] : []),
     ['getting-started', 'Getting started'],
     ['assets', 'Assets'],
     ['documentation', 'Documentation'],
@@ -38,7 +39,6 @@ const core: [string, string][] = [
     ['people', 'People and access'],
     // Plan, billing, settings and the activity log.
     ['company', 'Your company'],
-    ...(selfHosting ? [['self-hosting', 'Self-hosting'] as [string, string]] : []),
     // For package developers, not customers: kept last, after every customer section.
     ['developers', 'Developers'],
 ]
@@ -58,15 +58,46 @@ const titleOf = (file: string): string => {
     return match ? match[1] : file.split('/').pop()!.replace(/\.md$/, '').replace(/-/g, ' ')
 }
 
-// Each folder's pages, its index first, sorted by title, so a new page needs no config change.
+// Sections whose pages are grouped in a set order: each group's pages, as paths from the docs root. A page that is
+// not built yet is left out, and so is a group with none of its pages built.
+const grouped: Record<string, [string, string[]][]> = {
+    'self-hosting': [
+        ['Install', ['self-hosting/choose-your-setup', 'self-hosting/docker-compose', 'self-hosting/bare-metal',
+            'self-hosting/unattended-install', 'self-hosting/start-from-an-export']],
+        ['Configure', ['self-hosting/https', 'self-hosting/mail', 'self-hosting/oidc-sign-in',
+            'self-hosting/sharing-a-server', 'self-hosting/lite-profile',
+            'self-hosting/device-library']],
+        ['Run it', ['self-hosting/running-tekstacks', 'self-hosting/updating', 'self-hosting/backup-and-restore',
+            'self-hosting/commands']],
+        ['Recover', ['self-hosting/recovery', 'self-hosting/troubleshooting']],
+        ['Move', ['self-hosting/moving-to-another-server', 'getting-started/data-export']],
+    ],
+}
+
+const page = (path: string) => ({ text: titleOf(join(root, `${path}.md`)), link: `/${path}` })
+
+// A grouped section's groups, refusing a page in its folder that no group names.
+const groupsOf = (dir: string) => {
+    const named = grouped[dir].flatMap(([, pages]) => pages)
+    const loose = readdirSync(join(root, dir))
+        .filter((f) => f.endsWith('.md') && f !== 'index.md' && !named.includes(`${dir}/${f.replace(/\.md$/, '')}`))
+    if (loose.length) throw new Error(`Add ${loose.join(', ')} to a group of the ${dir} section in the sidebar.`)
+
+    return grouped[dir]
+        .map(([text, pages]) => ({ text, collapsed: false, items: pages.filter((p) => existsSync(join(root, `${p}.md`))).map(page) }))
+        .filter((group) => group.items.length)
+}
+
+// Each folder's pages, its index first, sorted by title, so a new page needs no config change; a grouped section's
+// pages by group instead.
 const sidebar = sections
     .filter(([dir]) => existsSync(join(root, dir)))
     .map(([dir, text]) => ({
         text,
         collapsed: false,
-        items: readdirSync(join(root, dir))
+        items: grouped[dir] ? groupsOf(dir) : readdirSync(join(root, dir))
             .filter((f) => f.endsWith('.md') && f !== 'index.md')
-            .map((f) => ({ text: titleOf(join(root, dir, f)), link: `/${dir}/${f.replace(/\.md$/, '')}` }))
+            .map((f) => page(`${dir}/${f.replace(/\.md$/, '')}`))
             .sort((a, b) => a.text.localeCompare(b.text)),
         link: existsSync(join(root, dir, 'index.md')) ? `/${dir}/` : undefined,
     }))

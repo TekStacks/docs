@@ -43,6 +43,8 @@ With the username blank, TekStacks signs in to nothing and sends no password.
 
 For a relay that offers no TLS, choose **STARTTLS**. TekStacks then upgrades the connection only when the relay offers it, and sends in plain text when it does not. **SSL/TLS** (`ssl` in `mail:setup`) expects TLS from the first byte, usually on port 465, and fails against a plain relay.
 
+When the relay offers STARTTLS with a certificate TekStacks does not trust, such as one from your own internal certificate authority, the upgrade fails and no mail is sent. Then choose **None** (`none` in `mail:setup`): TekStacks never upgrades and sends in plain text, so anyone on the network path can read the mail and any password. Use it only for a relay on a trusted internal network.
+
 In `mail:setup`, the answers for the same relay are:
 
 ```text

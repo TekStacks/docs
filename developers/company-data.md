@@ -43,6 +43,22 @@ $this->app->make(\App\Exports\ExportRegistry::class)
 | `skip(string ...$tables)` | Keeps tables out of the export. |
 | `readme(Closure $section)` | A section of the README, given the company and the tables written: lines ending in a newline, or an empty string for none. The export runs in a queued job, so read the company you are given, never the current one. |
 
+An export can leave out former records. A package says which rows of its tables are former, which columns only look
+like they mark one, and which links keep a former record that a remaining row needs.
+
+```php
+$this->app->make(\App\Exports\ExportRegistry::class)
+    ->former('widgets', 'archived_at')
+    ->notFormer('widgets.closed_at')
+    ->keeps('gizmos.widget_id');
+```
+
+| Call | What it does |
+| --- | --- |
+| `former(string $table, string $column, mixed $value = null)` | Marks a table's former records: those with the column set, or with the column holding the value given. |
+| `notFormer(string ...$columns)` | Columns, as `table.column`, named like a former state that do not mark a former record. |
+| `keeps(string ...$links)` | Required links, as `table.column`, that keep the former record a remaining row names instead of leaving the row out with it. |
+
 ## History and notifications
 
 ### `NamedKeyRegistry`

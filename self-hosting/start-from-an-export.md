@@ -54,7 +54,8 @@ The report lists the records brought in for each kind, and anything left out, wi
 - **Rows refused**: a row TekStacks would not accept from a person's form either, such as one missing a required
   field.
 - **Rows left out** and **Links left empty**: records, or links between them, that named something the export does
-  not hold.
+  not hold. An export made with **Leave out former records** says so at the top of the report, and its links to the
+  records it left out are listed here.
 - **Not imported**: kinds of record that are set up again in the new company, such as roles, API tokens and share
   links, and add-on or Cloud only data, such as help desk tickets.
 - **Fields this version of TekStacks doesn't use**: fields from an export made by a newer TekStacks, which this

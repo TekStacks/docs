@@ -20,7 +20,7 @@ than numbered. Entries can never be edited or removed.
 2. Use the search box to find text in **What**.
 3. Click **Filter** to narrow the list:
    - **Kind**: the area, such as auth, security<!-- cloud -->, billing or settings.<!-- /cloud --><!-- community --> or settings.<!-- /community -->
-   - **Actor**: **User**, **Guest**, **System**, **Sync**<!-- cloud -->, **API**, **AI assistant** (a person through their assistant, shown as "Dana Lee via Claude"), **Platform admin** (TekStacks support) or **Employee** (someone using the help desk's employee portal).<!-- /cloud --><!-- community --> or **API**.<!-- /community -->
+   - **Actor**: **User**, **Guest**, **System**, **Sync**<!-- cloud -->, **API**, **AI assistant** (a person through their assistant, shown as "Dana Lee via Claude"), **Platform admin** (TekStacks support), **Employee** (someone using the help desk's employee portal) or **Console** (a command run on the server).<!-- /cloud --><!-- community -->, **API** or **Console** (a command run on the server).<!-- /community -->
    - **When**: a **From** and **Until** date.
 4. Click an entry about equipment to open that equipment.
 

@@ -81,7 +81,7 @@ Optional. Without a mail host, mail is off and TekStacks keeps notices in each p
 
 - `--mail-host` or `TEKSTACKS_INSTALL_MAIL_HOST`: The SMTP server's host name or IP address.
 - `--mail-port` or `TEKSTACKS_INSTALL_MAIL_PORT`: Its port, 587 unless you set one.
-- `--mail-encryption` or `TEKSTACKS_INSTALL_MAIL_ENCRYPTION`: `tls` to upgrade with STARTTLS (the default), or `ssl` for TLS from the start.
+- `--mail-encryption` or `TEKSTACKS_INSTALL_MAIL_ENCRYPTION`: `tls` to upgrade with STARTTLS (the default), `ssl` for TLS from the start, or `none` to send in plain text through a relay on a trusted internal network.
 - `--mail-username` or `TEKSTACKS_INSTALL_MAIL_USERNAME`: The user to sign in to the server as, if it needs one.
 - `TEKSTACKS_INSTALL_MAIL_PASSWORD`, a variable only: Its password.
 - `--mail-from` or `TEKSTACKS_INSTALL_MAIL_FROM`: The address TekStacks sends from.

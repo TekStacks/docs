@@ -9,6 +9,8 @@ TekStacks Community runs on a server you control: one company, your own address,
 - [Docker compose](docker-compose.md): one compose stack runs TekStacks, its queue worker, its scheduler and its websocket server, with Caddy getting the TLS certificate for your address. MariaDB and Redis can run in the same stack or on servers you already have. Most installs should use it. On a small machine, its [lite profile](lite-profile.md) leaves out Redis and the websocket server.
 - [Bare metal](bare-metal.md): TekStacks unpacked on a server with PHP, behind a web server you set up, with the queue worker and scheduler kept running as services.
 
+[Choose your setup](choose-your-setup.md) helps you pick: on a laptop, on a server of its own, on a shared server behind a proxy, on a small machine, or from a script.
+
 ## Requirements
 
 | What | Docker compose | Bare metal |
@@ -33,14 +35,36 @@ To keep addresses and map views on servers you choose, point TekStacks at your o
 
 ## In this section
 
+### Install
+
+- [Choose your setup](choose-your-setup.md): which install fits your server, and its guide.
 - [Docker compose](docker-compose.md): install with the compose stack.
-- [HTTPS and certificates](https.md): how the Docker stack gets its certificate, and how to supply your own.
 - [Bare metal](bare-metal.md): install on a server you set up yourself.
 - [Unattended install](unattended-install.md): install from a script, with no browser.
-- [Lite profile](lite-profile.md): run on a small machine with no Redis and no websocket server.
+- [Install from a TekStacks export](start-from-an-export.md): build a new install's company from a data export.
+
+### Configure
+
+- [HTTPS and certificates](https.md): how the Docker stack gets its certificate, and how to supply your own.
 - [Mail](mail.md): turn mail on or off later, change the SMTP server, or send through an internal relay with no login.
 - [Sign in with an OIDC provider](oidc-sign-in.md): letting people sign in with Authentik, Keycloak or your own Entra app, letting new people in by email domain, and making the provider the only way in.
+- [Sharing a server with other sites](sharing-a-server.md): run TekStacks beside other Docker sites on one server, behind NGINX or on an address of its own.
+- [Lite profile](lite-profile.md): run on a small machine with no Redis and no websocket server.
+- [Importing the device library](device-library.md): load the device library's models and rack faceplates.
+
+### Run it
+
+- [Running TekStacks](running-tekstacks.md): what each container does, its health and logs, where data and backups live, reboots, and the release check.
 - [Updating](updating.md): move to a newer release.
 - [Backup and restore](backup-and-restore.md): the nightly backup and restoring an archive.
-- [Install from a TekStacks export](start-from-an-export.md): build a new install's company from a data export.
-- [Importing the device library](device-library.md): load NetBox's device models and rack faceplates.
+- [Commands](commands.md): the commands you run on the server by hand, for Docker compose and bare metal.
+
+### Recover
+
+- [Recovery](recovery.md): get back in when locked out, after losing the Vault key, after a failed update, or onto a new server.
+- [Troubleshooting](troubleshooting.md): from a symptom to its cause and fix, when the app does not start, the queue or mail stops, a certificate or port is wrong, or the installer asks for its token again.
+
+### Move
+
+- [Moving to another server](moving-to-another-server.md): move an install to a new server with a backup and Restore a backup.
+- [Data export](../getting-started/data-export.md): download your company's records as spreadsheet files.

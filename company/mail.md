@@ -36,7 +36,8 @@ writes the server's `.env` file, the same settings `php artisan mail:setup` writ
 3. Enter the SMTP server your mail provider gave you: **Host**, **Port**, **Encryption** and **From address**, and a
    **Username** and **Password** if it needs them. Use **STARTTLS** on port 587, or **SSL/TLS** on port 465. A relay
    that needs no sign in, often on port 25, takes **Username** and **Password** blank: with no username, no password is
-   sent.
+   sent. **None** sends in plain text even when the server offers STARTTLS: use it only for a relay on a trusted
+   internal network whose certificate TekStacks does not trust.
 4. Enter the **From name**, the name people see TekStacks' mail come from, such as your company's name.
 5. Click **Save**.
 6. Click **Send test**. TekStacks emails you with the settings as saved. If it does not arrive, check the server

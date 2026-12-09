@@ -30,8 +30,8 @@ You can ask for one export a week. Each export stays available for 7 days, then 
 ## Steps
 
 1. In the sidebar, open **Administration**, then **Data export**.
-2. Click **Prepare an export**. To get your uploaded files as well, tick **Include uploaded files**. Click
-   **Prepare it**.
+2. Click **Prepare an export**. To get your uploaded files as well, tick **Include uploaded files**. To leave out
+   what your company no longer uses, tick **Leave out former records**. Click **Prepare it**.
 3. When the email titled **(company): your data export is ready** arrives, click **Download the export** and sign in.
 4. On **Data export**, click **Download**.
 
@@ -53,6 +53,14 @@ You can ask for one export a week. Each export stays available for 7 days, then 
 > by its id (such as `fil_...`); `files.csv` and `doc_attachments.csv` give their names. Photos
 <!-- /community -->
 > are not in the export.
+
+> **Note:** **Leave out former records** is off unless you tick it, so an export is a full copy for a backup or an
+> audit. Ticked, the export leaves out
+> people who left, disposed equipment, and canceled, decommissioned and archived records,
+> with the rows that belong to them, such as a disposed device's ports. A remaining record's link to one, such as a
+> location whose manager left, is empty. An archived type or status that current equipment still has stays. When you
+> import the export into a new install, its report notes that former records were left out and lists the empty links
+> under **Links left empty**.
 
 > **Note:** Every export has a `manifest.json` listing each file in the zip with its SHA-256 hash and row count, and one
 > hash over the manifest, so a file changed after the export can be found.
