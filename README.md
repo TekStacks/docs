@@ -1,17 +1,32 @@
 # TekStacks Help
 
 The guides for [TekStacks](https://github.com/tekstacks/tekstacks), IT asset management for one company on a server
-you control. Every TekStacks install serves them at `/help`.
+you control, published at https://docs.tekstacks.org.
 
 ## Preview and build
 
-With Node 22 or newer:
+With the Node version in `.nvmrc` (`nvm use`):
 
 ```sh
 npm install
 npm run dev      # a live preview
-npm run build    # the site, in .vitepress/dist
+npm run build    # the site, in .vitepress/dist, served under /help/
 ```
+
+`HELP_BASE` sets the path the site is served under: `HELP_BASE=/ npm run build` for a site of its own.
+
+## Host your own copy
+
+Clone this repository on the web server, install nvm and the Node version in `.nvmrc`, and point the site's document
+root at `.vitepress/dist`. Then run `bin/update` from cron, every few minutes:
+
+```cron
+*/5 * * * * /path/to/docs/bin/update
+```
+
+It rebuilds the site when `main` has moved and prints one line when it did, so cron mails only on a change or a
+failure. A failed build leaves the site as it was. It serves the site at `/`; set `HELP_BASE` in the cron line for
+another path.
 
 ## Contributing
 

@@ -9,7 +9,7 @@
 // staging folder stays one level below node_modules wherever the docs are checked out.
 import { spawn } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, watch, writeFileSync } from 'node:fs'
-import { dirname, join, relative } from 'node:path'
+import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { forEdition } from './edition.mjs'
 
@@ -19,10 +19,12 @@ const community = process.env.HELP_SELF_HOSTING === '1'
 const edition = community ? 'community' : 'cloud'
 const staging = join(repo, `.help-${edition}`)
 const [command, ...options] = process.argv.slice(2)
+// Community's build goes to .vitepress/dist unless HELP_DIST names another folder.
+const dist = process.env.HELP_DIST ? resolve(process.env.HELP_DIST) : join(docsSite, '.vitepress', 'dist')
 
 // The docs repository's own files, and what installing or building in it leaves there, are not pages.
 const notPages = new Set(['.git', '.gitignore', 'node_modules', 'package.json', 'package-lock.json', 'AGENTS.md', 'CLAUDE.md',
-    'README.md', '.help-cloud', '.help-community'])
+    'README.md', '.help-cloud', '.help-community', '.nvmrc', 'bin'])
 const isPage = (path) => !notPages.has(path.split(/[\\/]/)[0])
 
 if (!['build', 'dev'].includes(command)) {
@@ -53,7 +55,7 @@ const copy = (from, to, overlay) => {
     for (const name of readdirSync(from)) {
         const source = join(from, name)
         const target = join(to, name)
-        if (source === join(docsSite, '.vitepress', 'cache') || source === join(docsSite, '.vitepress', 'dist')) continue
+        if (from === join(docsSite, '.vitepress') && (name === 'cache' || name.startsWith('dist'))) continue
         if (from === docsSite && !isPage(name)) continue
         if (name === 'sections.json' && overlay && from === overlay) continue
         if (statSync(source).isDirectory()) {
@@ -94,7 +96,7 @@ const vitepress = spawn('npx', ['vitepress', command, staging, ...options], {
         ...process.env,
         HELP_EDITION: edition,
         HELP_SECTIONS: JSON.stringify(sections),
-        HELP_OUT_DIR: relative(staging, community ? join(docsSite, '.vitepress', 'dist') : join(repo, 'public', 'help')),
+        HELP_OUT_DIR: relative(staging, community ? dist : join(repo, 'public', 'help')),
     },
 })
 vitepress.on('exit', (code) => {

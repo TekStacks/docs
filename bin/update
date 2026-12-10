@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Rebuilds the site in .vitepress/dist from the remote's main when main has moved since the last build, and prints one
+# line saying so. Does nothing, quietly, when it has not or another run is still going. The new build replaces the old
+# one only once it succeeds. Node comes from nvm, in the version .nvmrc names; HELP_BASE is the path the site is served
+# under, / unless set.
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+git_dir="$(git rev-parse --git-dir)"
+exec 9>"$git_dir/update.lock"
+flock -n 9 || exit 0
+
+git fetch -q origin main
+built="$(cat "$git_dir/update.built" 2>/dev/null || true)"
+[ "$built" != "$(git rev-parse FETCH_HEAD)" ] || exit 0
+
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+if [ ! -s "$NVM_DIR/nvm.sh" ]; then
+    echo "bin/update: nvm is not installed in $NVM_DIR" >&2
+    exit 1
+fi
+set +u
+. "$NVM_DIR/nvm.sh"
+if ! nvm use --silent >/dev/null 2>&1; then
+    echo "bin/update: Node $(cat .nvmrc) is not installed: run nvm install $(cat .nvmrc)" >&2
+    exit 1
+fi
+set -u
+
+git merge -q --ff-only FETCH_HEAD
+log="$git_dir/update.log"
+rm -rf .vitepress/dist-next .vitepress/dist-old
+if ! { npm ci --no-audit --no-fund && HELP_BASE="${HELP_BASE:-/}" HELP_DIST=.vitepress/dist-next npm run build; } >"$log" 2>&1; then
+    echo "bin/update: the build of $(git rev-parse --short HEAD) failed, the site is unchanged:" >&2
+    tail -20 "$log" >&2
+    exit 1
+fi
+[ ! -d .vitepress/dist ] || mv .vitepress/dist .vitepress/dist-old
+mv .vitepress/dist-next .vitepress/dist
+rm -rf .vitepress/dist-old
+git rev-parse HEAD >"$git_dir/update.built"
+echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) updated to $(git rev-parse --short HEAD)"

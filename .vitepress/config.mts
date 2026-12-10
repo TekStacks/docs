@@ -2,7 +2,12 @@ import { defineConfig } from 'vitepress'
 import { readdirSync, readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 
-// TekStacks Help, served at /help as plain files: Cloud's build goes to public/help, Community's to .vitepress/dist.
+// TekStacks Help, served as plain files: Cloud's build goes to public/help, Community's to .vitepress/dist.
+
+// The path Help is served under: /help/, as in an install and on tekstacks.com, unless HELP_BASE names another, such as
+// / for docs.tekstacks.org.
+const base = process.env.HELP_BASE ?? '/help/'
+if (!/^\/(.+\/)?$/.test(base)) throw new Error('HELP_BASE must start and end with /')
 
 const root = join(__dirname, '..')
 
@@ -120,7 +125,7 @@ export default defineConfig({
         ? 'How to use TekStacks: equipment, documentation, infrastructure, software and people.'
         : 'How to use TekStacks: equipment, documentation, infrastructure, software, people and Microsoft Entra ID.',
     lang: 'en-US',
-    base: '/help/',
+    base,
     outDir: process.env.HELP_OUT_DIR,
     // One page at a time, so the build is reproducible. The local search plugin indexes pages through pMap with this
     // concurrency, and each page awaits a file read before entering MiniSearch, which numbers documents in insertion
@@ -173,7 +178,7 @@ export default defineConfig({
                 ['meta', { name: 'twitter:description', content: description }]]
         }
         const path = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '.html')
-        const url = `${addresses.site}/help/${path}`
+        const url = `${addresses.site}${base}${path}`
         const image = `${addresses.site}/marketing/og.png`
         return [
             ['link', { rel: 'canonical', href: url }],
