@@ -1,7 +1,7 @@
 # TekStacks Help
 
-The guides for TekStacks, built with VitePress and served by every TekStacks install at `/help`. The TekStacks
-repository holds this one as a submodule at `docs-site/`, and the website repository holds it at `docs/`.
+The guides for TekStacks, built with VitePress and published at https://docs.tekstacks.org. The TekStacks repository
+still holds this one as a submodule at `docs-site/`.
 
 ## Layout
 
