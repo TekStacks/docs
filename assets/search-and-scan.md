@@ -2,17 +2,17 @@
 title: Search and scan
 ---
 
-The search box at the top of every page finds equipment by its tag or serial number, and everything else by name. A handheld scanner or your phone's camera works in it too.
+The search box at the top of every page finds equipment by its tag, serial number or MAC address, and everything else by name. A handheld scanner or your phone's camera works in it too.
 
 ## Overview
 
 Type or scan into **Search or scan a tag** and press Enter:
 
-- If one piece of equipment has that **asset tag** or **serial number**, its page opens straight away.
+- If one piece of equipment has that **asset tag**, **serial number** or **MAC address**, its page opens straight away.
 - If several do, TekStacks lists them so you can pick one.
 - Otherwise you see results grouped by kind: **Equipment**, **Employees**, **Locations**, **Documentation**, **Links**, **Files**, **Changes**, **Infrastructure** (network records, clusters and virtual machines), **Services**, **Software**, **Contacts**, **Vendors** and **Warranty contracts**. You only see the groups your role <!-- cloud -->and plan allow<!-- /cloud --><!-- community -->allows<!-- /community -->.
 
-A Dell express service code finds the equipment with the matching service tag.
+A Dell express service code finds the equipment with the matching service tag. A MAC address can be typed with colons, dashes, dots or none, in any case: `aa-bb-cc-dd-ee-ff`, `AABB.CCDD.EEFF` and `aabbccddeeff` all find `AA:BB:CC:DD:EE:FF`.
 
 The **Search** page (**Assets**, then **Search** in the sidebar) has the same box on a full page.
 
@@ -49,7 +49,7 @@ Within a couple of seconds your computer searches for the code, or opens the equ
 
 ### Add equipment that is not found
 
-When nothing has that tag or serial, click **Add equipment tagged** and the code to open the add form with the tag filled in. See [Adding equipment](adding-equipment.md).
+When nothing has that tag or serial, click **Add equipment tagged** and the code to open the add form with the tag filled in. When you searched a MAC address, click **Add equipment with MAC address** instead, and the form opens with the MAC address filled in. See [Adding equipment](adding-equipment.md).
 
 ## Notes
 

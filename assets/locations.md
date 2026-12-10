@@ -6,17 +6,17 @@ Locations are where equipment lives and where people work: offices, closets, a w
 
 ## Overview
 
-Equipment and employees each pick a location, and **Check in** asks where equipment is going back to. The Locations list shows how much **Equipment** each location holds and whether it is **Active** or **Archived**.
+Equipment and employees each pick a location, and **Check in** asks where equipment is going back to. The Locations list shows each location's city, how much **Equipment** it holds and how many **People** work there. **View on map** on a row opens the location's address on a map.
 
 Click a location to open its page:
 
 - **Image**: one picture of the location across the top, such as the front of the building, so someone visiting for the first time knows it when they see it. It also shows in the Locations list and in the location's popup on the street map.
-- **Address**: the street address, with **Open in a map**, and every phone and fax number, each under its label. Click a phone number to call it. TekStacks looks up where the address is when you save it, to place the location on the [Circuit map](../network/circuit-map.md)'s street map.
+- **Address**: the street address, with **Open in a map**<!-- community --> once a [map service](../self-hosting/index.md) is chosen<!-- /community -->, and every phone and fax number, each under its label. Click a phone number to call it. TekStacks looks up where the address is when you save it, to place the location on the [Circuit map](../network/circuit-map.md)'s street map.
 - **Branch manager**: the employee who runs it, with their phone, mobile and email. Shown to anyone who can see employees.
 - **Details**: its custom fields (see [Custom fields](custom-fields.md)) and notes.
 - **People**: current employees who work there, with their job title and department.
 - **Equipment**: equipment kept there and who holds it.
-- A **Network** panel listing the location's subnets (and which one is a circuit's IP block) and its circuits, with counts of VLANs and racks, its **Rooms and racks**, and a diagram drawn from them. See [Locations and rooms](../network/locations-and-rooms.md).
+- A **Network** panel listing the location's subnets (and which one is a circuit's IP block), VLANs and circuits, with a count of racks, its **Rooms and racks**, and a diagram drawn from them. See [Locations and rooms](../network/locations-and-rooms.md).
 - Documentation pages and changes that mention it.
 
 <!-- screenshot: a location page with its People and Equipment panels -->
@@ -54,7 +54,9 @@ Each location has one image, not an album. A new image replaces the one before, 
 - **On a computer**, click **Upload** to pick a picture you already have, or **Use your phone** and scan the QR code to take it with your phone. TekStacks never uses a computer's own camera.
 - **On a phone or tablet**, click **Take photo** to use its camera.
 
-The photo is turned the right way up and its location and camera details are removed when it is saved. It is kept with your files, so it counts toward your storage. Adding or removing an image needs **Upload, edit, share and delete files**; seeing it needs **See and download files**.
+The image is cropped to fit the wide strip across the top of the page, from its middle unless you choose otherwise. After you add an image, or later with **Adjust**, click the part of it that must stay in view, such as the building's sign, or drag the image, then click **Save focus**. The page crops around that point on every screen. Clicking the image still opens the whole picture. A new image starts from its middle again.
+
+The photo is turned the right way up and its location and camera details are removed when it is saved. It is kept with your files, so it counts toward your storage. Adding, adjusting or removing an image needs **Upload, edit, share and delete files**; seeing it needs **See and download files**.
 
 <!-- cloud -->
 An [AI assistant](../company/ai-assistants.md) can set the images for you: ask it to read a web page that shows your locations, such as your company's locations page, and it passes each picture's address to TekStacks, which fetches the picture itself.
@@ -68,7 +70,7 @@ If they are not in TekStacks yet, click the **+** next to **Branch manager**, fi
 
 ### Edit or archive a location
 
-Click **Edit** on the location's page, or the edit icon on its row in **Configure**, **Locations**. Click the archive icon to archive it. An archived location stops being offered; whatever already uses it keeps it. Use the **Archived** filter to see archived ones, and click **Restore** to bring one back.
+Click **Edit** on the location's page, or the edit icon on its row in **Configure**, **Locations**. Click **Archive** on the location's page, or the archive icon on its row, to archive it. An archived location stops being offered; whatever already uses it keeps it. Use the **Archived** filter to see archived ones, and click **Restore** on the page or the row to bring one back.
 
 ## Notes
 

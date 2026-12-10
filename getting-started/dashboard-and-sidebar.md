@@ -90,7 +90,7 @@ Tasks need the **Use tasks** permission, which every built in role except Viewer
 <!-- /cloud -->
 
 > **Note:** Until you add a passkey or an authenticator app, Home shows **Skip the emailed code next time**. Click
-> **Set it up** to do it now.
+> **Set it up** to do it now. It is hidden while you are signed in with <!-- cloud -->Microsoft or <!-- /cloud -->single sign on.
 
 ## FAQ
 

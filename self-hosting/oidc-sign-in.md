@@ -19,8 +19,9 @@ Who gets in with the provider:
   time they sign in, without an invitation.
 - **Anyone else is refused** and told to ask an Admin to invite them.
 
-Admins are the exception: an Admin links the provider from their own **Security** page, so no account at the
-provider can take over an Admin's.
+Admins are matched the same way, an Admin you just invited included. Whoever controls an Admin's email at the
+provider can sign in as that Admin, so connect only a provider whose email addresses you trust. A first sign in never
+creates an Admin: an Admin is always invited.
 
 The provider only signs people in. There is no group to role mapping, no provisioning and no employee sync: roles are
 changed under **Users**, and someone turned off at the provider still has a TekStacks account until you turn it off
@@ -108,26 +109,39 @@ Under **New people**:
 
 Leave **Allowed email domains** empty to add people only by invitation under **Users**.
 
-## Step 4: Link your account and test
+## Step 4: Test it
 
-1. Open your **Security** page. Under **Sign in provider**, click **Link** and the provider's name, and sign in at
-   the provider.
-2. In a private browser window, open your company's sign in page and click **Sign in with** and the provider's name:
-   - as someone already under **Users**: signed in and linked;
-   - as a new person at an allowed domain: an account is created with the role you chose;
-   - as anyone else: refused.
+In a private browser window, open your company's sign in page and click **Sign in with** and the provider's name:
+
+- as someone already under **Users**, Admins included: signed in and linked;
+- as a new person at an allowed domain: an account is created with the role you chose;
+- as anyone else: refused.
+
+If your email at the provider is not your TekStacks email, link it from your own **Security** page instead: under
+**Sign in provider**, click **Link** and the provider's name, and sign in at the provider.
 
 ## Step 5: Make the provider the only way in (optional)
 
 When the provider works for everyone, you can turn off passwords, passkeys, emailed codes and authenticator apps for
 your whole company, you included. The sign in page then offers only the provider, and invitations go straight to it.
+Each person's **Security** page stops offering a password, authenticator apps and passkeys; the ones people already
+added are kept, and work again if you allow the other ways to sign in.
 
 1. On **Sign in**, click **Test** for the saved provider, so the page shows that the test passed.
 2. Sign out, then sign in with the provider yourself. **Only allow sign in with** shows whether you have done both.
-3. Click **Only allow sign in with** and the provider's name, and confirm.
+3. Make sure at least one Admin has signed in with the provider, so their account is linked to it.
+4. Click **Only allow sign in with** and the provider's name, and confirm.
 
-While it is on, the provider's issuer URL, client ID and secret cannot be changed. To change them, or to let people
-use their other ways in again, click **Allow the other ways to sign in**.
+While it is on, the provider's issuer URL, client ID and secret cannot be changed, nobody can unlink the provider, and
+the last Admin linked to it cannot be turned off or given another role. To change the provider's settings, or to let
+people use their other ways in again, click **Allow the other ways to sign in**.
+
+While it is on, the provider is the source of who each person is: each sign in through the provider updates the
+person's name and email from the ID token. The email changes only when the provider confirms it, by the same claims
+that match people at their first sign in. If someone else in your company already has that email, the old one stays
+and the refusal is noted in the **Activity log** (and in debug, when it is on). Every change is in the **Activity log**,
+with the provider as the source. Each person's **Security** page shows the email as the provider's, with no way to
+change it there: change it at the provider instead.
 
 ### When the provider stops working
 
@@ -163,8 +177,13 @@ from their **Security** page.
 **"There is no ... account for ... Ask your administrator to invite you."**
 The person is not under **Users** and their email is not at an allowed domain, or no role for new people is chosen.
 
-**"Admins link their provider from the Security page first."**
-The email belongs to an Admin, who is never matched automatically.
+**"No Admin is linked to ... yet."**
+Shown when you turn on **Only allow sign in with**: no Admin has signed in with the provider. Have an Admin sign in
+with it once, then try again.
+
+**"... this is its last Admin linked to ..."**
+The provider is the only way in and this Admin is the only one who can sign in with it. Have another Admin sign in
+with the provider first.
 
 **"That account at your provider is already linked to someone else here."**
 Another TekStacks user is linked to that provider account. Unlink it from that user's **Security** page.

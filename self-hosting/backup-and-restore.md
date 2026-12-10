@@ -67,6 +67,8 @@ On a new install you can restore in the browser instead. After you paste the ins
 
 The installer takes archives up to 2 GB. For a larger one, use the command.
 
+If what you hold is a data export (a zip), choose **Change install type** below the upload and then **Start from a TekStacks export**. The steps you finished are kept.
+
 ### What the restore refuses
 
 Before it changes anything, the restore checks the archive and stops, saying why, when:

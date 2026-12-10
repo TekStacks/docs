@@ -56,6 +56,8 @@ php artisan tekstacks:install --reset
 
 It needs a terminal: it asks you to type your company name back, and changes nothing unless it matches exactly. Then it marks the install as not finished, records that in the activity log, cancels any install token from before, and prints a new token and the address to open. The installer stays open until it is finished again. Your data stays as it is until you finish a step in the installer.
 
+To set the data aside and install from nothing instead, see [Starting over](#starting-over).
+
 ## Lost Vault key
 
 `VAULT_KEY` locks the Vault. Without the key the Vault was saved under, the secrets and config copies in the Vault cannot be opened, by you or by TekStacks. Nothing else TekStacks keeps uses it: equipment, documentation, people and every other record read as before.
@@ -150,3 +152,67 @@ When the server is gone, rebuild TekStacks on new hardware from a backup archive
    ```
 
 5. **Check it works**: sign in with your existing account; everyone signs in again, since sign in sessions are not in a backup. Open a secret in the Vault to confirm the keys came back. Check that the nightly backup runs, and start copying archives off the new server.
+
+## Starting over
+
+To wipe an install and start fresh, for example after trying it out or a test restore, set the old data aside rather than deleting it, install again, and remove the old data once the new install works.
+
+### On Docker compose
+
+The examples have the data root in `/srv/tekstacks`; with the default, it is the `data` folder beside `compose.yaml`. From the TekStacks folder, stop the stack and remove its containers, move the data root aside, and start again:
+
+```sh
+docker compose down
+sudo mv /srv/tekstacks /srv/tekstacks.old
+docker compose up -d
+docker compose logs app
+```
+
+The stack makes a new, empty data root with new keys and passwords, and the log prints a new install token. Open the address it gives, paste the token and choose **New install**, **Restore a backup** or **Start from a TekStacks export**, as [Docker compose](docker-compose.md) describes. To bring back an archive from before, restore one from `/srv/tekstacks.old/backups/`.
+
+- **`TEKSTACKS_DB` outside the data root**: move that folder aside too, before `docker compose up -d`.
+- **Your own MariaDB**: give the installer a new, empty database; the old one stays as it is.
+- **Your own certificate**: copy it into the new data root and restart the app, with `sudo cp -p /srv/tekstacks.old/caddy/certificate.pem /srv/tekstacks.old/caddy/key.pem /srv/tekstacks/caddy/` then `docker compose restart app`.
+- **A private certificate authority**: the new data root makes a new one, so each computer trusts its root certificate again ([Trust the internal certificate](https.md#trust-the-internal-certificate)).
+
+Once the new install works, remove the old data:
+
+```sh
+sudo rm -rf /srv/tekstacks.old
+```
+
+### On bare metal
+
+Stop the queue worker and the scheduler (and `tekstacks-reverb`, if you run it):
+
+```sh
+sudo systemctl stop tekstacks-queue tekstacks-scheduler
+```
+
+Make a new, empty database for the new install, and give TekStacks' database user every right on it. The old database stays as it is. Here the user is `tekstacks`, as `DB_USERNAME` in `.env` names it; with MariaDB on another server, run it there:
+
+```sh
+sudo mariadb -e "CREATE DATABASE tekstacks_fresh; GRANT ALL ON tekstacks_fresh.* TO 'tekstacks'@'localhost';"
+```
+
+From the TekStacks folder, as the user who owns it, move `.env` and the uploaded files aside and start the installer:
+
+```sh
+mv .env .env.old
+mv storage/app storage/app.old
+mkdir -p storage/app/public
+php artisan tekstacks:install
+```
+
+It writes a new `.env` with a new `APP_KEY` and prints an install token. Open TekStacks, paste the token and choose **New install**, **Restore a backup** or **Start from a TekStacks export**, and give the installer the `tekstacks_fresh` database, as [Bare metal](bare-metal.md) describes. Once you are signed in, start the services again:
+
+```sh
+sudo systemctl start tekstacks-queue tekstacks-scheduler
+```
+
+Once the new install works, remove the old data. Here the old database is `tekstacks`, as `DB_DATABASE` in `.env.old` names it:
+
+```sh
+sudo mariadb -e "DROP DATABASE tekstacks;"
+rm -rf .env.old storage/app.old
+```

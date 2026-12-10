@@ -11,7 +11,7 @@ A **location** is any place equipment lives or people work. Locations are the sa
 - **People**: the employees who work there.
 - **Equipment**: the equipment kept there and who holds it.
 - its address, phones, branch manager and details (see [Locations](../assets/locations.md));
-- **Network**: its subnets and circuits, links to its VLANs and racks, its rooms and racks, and a diagram.
+- **Network**: its subnets, VLANs and circuits, its rooms and racks, and a diagram.
 
 A **room** sits inside a location: a server room, an MDF, a closet. Rooms are optional. A rack can belong to a room, or straight to a location with no room.
 
@@ -23,7 +23,7 @@ A **room** sits inside a location: a server room, an MDF, a closet. Rooms are op
 
 ## The Network section of a location
 
-The section's header links to the location's subnets, VLANs, circuits and racks. Each link opens that list filtered to the location. Below it are the location's **Subnets** (a circuit's IP block says so) and the **Circuits** with an end there, with their speed and status.
+The section's header links to the location's subnets, VLANs, circuits and racks. Each link opens that list filtered to the location. Below it are the location's **Subnets**, counting those on a VLAN there and those at every location, with a circuit's IP block marked as one; its **VLANs**, each with the other locations it reaches or **Every location**; and the **Circuits** with an end there, with their speed and status.
 
 Below it, **Rooms and racks** lists each room with its number of racks, and any rack at the location with no room.
 

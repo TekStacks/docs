@@ -6,10 +6,13 @@ Record each subnet with its gateway, DNS and DHCP pool, tie each address to the 
 
 ## Overview
 
-The **Subnets** page lists each subnet with its network and name, **VLAN**, **Location**, **Gateway**, and how many addresses are **Recorded** (with the percentage full). Filter by **Location** or **VLAN**. IPv4 and IPv6 both work.
+The **Subnets** page lists each subnet with its network and name, **VLAN**, **Type**, **Locations** (or **Every location**), **Gateway**, and how many addresses are **Recorded** (with the percentage full). Filter by **Location** (subnets at every location are included), **Public or private** or **VLAN**. IPv4 and IPv6 both work.
+
+**Type** is **Private** when the whole network sits inside a private or reserved range: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10 (carrier grade NAT), 169.254.0.0/16 (link local), and for IPv6 fc00::/7 (unique local) and fe80::/10 (link local). Every other subnet is **Public**, such as a provider's static block. TekStacks works it out from the network, so it changes when you edit the network.
 
 A subnet's page shows:
 
+- **Public** or **Private**, under its name.
 - **Settings**: gateway, DNS servers, DHCP pool and the usable addresses.
 - **Recorded**: how many addresses are recorded, with a bar that turns yellow and then red as the subnet fills.
 - **Next free**: the lowest free addresses, leaving out the gateway and the DHCP pool.
@@ -27,10 +30,12 @@ A subnet's page shows:
 
 1. Open **Infrastructure**, then **Subnets**, and click **Add subnet**.
 2. Enter the **Network** in CIDR form, such as 10.0.5.0/24, and a **Name**, such as Office LAN.
-3. Optionally choose the **Location** and **VLAN**, and enter the **Gateway**, **DNS servers**, **DHCP pool from** and **DHCP pool to**, and a **Description**.
+3. Optionally choose a **VLAN**, or without one its **Locations**, and enter the **Gateway**, **DNS servers**, **DHCP pool from** and **DHCP pool to**, and a **Description**.
+4. Save. The subnet's page opens.
+
+A subnet on a VLAN is where its VLAN is: it takes the VLAN's locations, and the **Locations** field is hidden while a VLAN is chosen. A subnet without a VLAN picks one or more locations, or none for every location.
 
 A provider's static block is a subnet too. Choose it as a circuit's **IP block** on the circuit (see [Circuits](circuits.md)) and the subnet's page names the circuit.
-4. Save. The subnet's page opens.
 
 ## Step 2: Record addresses
 
@@ -72,14 +77,17 @@ Each range shows how many of its addresses are recorded and its next free one (c
 
 ## Troubleshooting
 
-**"10.0.5.0/24 is already recorded at this location, as Office LAN."**
-The same network is already recorded at that location. Open the existing subnet, or choose a different location.
+**"10.0.5.0/24 is already recorded at one of these locations, as Office LAN."**
+The same network is already recorded at one of the same locations, or at every location. Open the existing subnet, or choose different locations.
+
+**"A subnet on a VLAN is where its VLAN is."**
+A subnet on a VLAN takes the VLAN's locations. Leave its locations empty, or change the VLAN's.
 
 **"The gateway has to be inside 10.0.5.0/24."**
 The gateway, DHCP pool and addresses must all fall within the subnet's network.
 
 **"The pool has to end after it starts."**
-**DHCP pool to** must be a higher address than **DHCP pool from**.
+The **DHCP pool to** address must be higher than **DHCP pool from**.
 
 **"No free address outside the DHCP pool."**
 Every address outside the pool and the gateway is recorded. Shrink the pool, or use a larger subnet.

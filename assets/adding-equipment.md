@@ -41,7 +41,7 @@ Do one of these:
    - **Loaner**, for equipment kept ready to lend out
    - **Purchased**, **End of life**, **Price**, **Vendor**, **Warranty contract**, **Order number** and **Warranty expires**
    - **Notes**
-7. Under **Details**, fill in the type's own fields, such as **Operating system**, **CPU**, **RAM** and **MAC address** for a computer, **IMEI** and **Carrier** for a phone, or **Form factor**, **Power** and **Resolution (MP)** for a camera. A server or storage that runs virtual machines gets its **Hypervisor** and **Cluster** here; see [Clusters and virtual machines](../network/virtual-machines.md).
+7. Under **Details**, fill in the type's own fields, such as **Operating system**, **CPU**, **RAM** and **MAC address** for a computer, **IMEI** and **Carrier** for a phone, or **Form factor**, **Power** and **Resolution (MP)** for a camera. A server or storage that runs virtual machines gets its **Hypervisor** and **Cluster** here; see [Clusters and virtual machines](../network/virtual-machines.md). A **MAC address** can be typed in any format and is saved as `AA:BB:CC:DD:EE:FF`.
 8. Under **Custom fields**, fill in any fields your company added. See [Custom fields](custom-fields.md).
 
 ## Step 3: Save

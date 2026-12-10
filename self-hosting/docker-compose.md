@@ -7,6 +7,7 @@ Install TekStacks Community with its Docker compose stack: one image runs TekSta
 ## Requirements
 
 - A Linux server with Docker Engine and the Compose plugin.
+- Where sign in to sudo is protected, for example by multi factor, run `docker` with `sudo` and leave your account out of the `docker` group: membership in the `docker` group is root without a password.
 - Ports 80 and 443 free on the server, for HTTPS, and port 8080 for the installer. Each can be another port you choose (see [Settings](#settings)). Behind a proxy that holds 80 and 443 on the same server, TekStacks leaves them alone: see [HTTPS and certificates](https.md#none-behind-a-proxy).
 
 ## Start the stack
@@ -24,6 +25,8 @@ curl -fsSLO https://github.com/TekStacks/TekStacks/releases/latest/download/comp
 curl -fsSLO https://github.com/TekStacks/TekStacks/releases/latest/download/compose.env.example
 cp compose.env.example .env
 ```
+
+To keep the stack's files owned by root and the data with a user of its own, follow [A service user for the data root](#a-service-user-for-the-data-root) instead.
 
 Open `.env` and set the data root:
 
@@ -59,6 +62,25 @@ only this once and expires in 24 hours, at 2026-11-19 09:00 UTC. Keep it private
 On another computer, use the server's address instead of `localhost`, with the same port.
 
 To skip the plain HTTP step, set `TEKSTACKS_URL` in `.env` before the first start: TekStacks then answers on that address with HTTPS from the first request, and the log prints it instead. [HTTPS and certificates](https.md) explains both ways.
+
+### A service user for the data root
+
+Instead of the steps above, the data root can belong to a system user with no home and no shell, so the containers run as a user nothing else signs in as, and the stack's own files in `/opt/tekstacks` stay owned by root:
+
+```sh
+sudo useradd --system --no-create-home --shell /usr/sbin/nologin tekstacks
+sudo mkdir -p /opt/tekstacks /srv/tekstacks
+sudo chown tekstacks:tekstacks /srv/tekstacks
+cd /opt/tekstacks
+sudo curl -fsSLO https://github.com/TekStacks/TekStacks/releases/latest/download/compose.yaml
+sudo curl -fsSLO https://github.com/TekStacks/TekStacks/releases/latest/download/compose.https.yaml
+sudo curl -fsSLO https://github.com/TekStacks/TekStacks/releases/latest/download/compose.env.example
+sudo cp compose.env.example .env
+printf 'TEKSTACKS_DATA=/srv/tekstacks\nPUID=%s\nPGID=%s\n' "$(id -u tekstacks)" "$(id -g tekstacks)" | sudo tee -a .env
+sudo docker compose up -d
+```
+
+The `printf` line adds the data root and the user's ids, as `PUID` and `PGID`, to the end of `.env`, so the containers run as `tekstacks` and every file in the data root is its own ([Who owns the files](#who-owns-the-files)). Edit `.env` with `sudo` from then on, and run each `docker compose` command with `sudo`. Then read the app's log as below.
 
 ## Finish in the browser
 

@@ -54,6 +54,28 @@ Until both files are there, the installer stays on plain HTTP on port 8080, and 
 
 Caddy reads the files when it starts. When you renew the certificate, replace both files, then run `docker compose restart app`.
 
+### From a .pfx file
+
+A certificate exported from Active Directory Certificate Services or a public provider often comes as one `.pfx` file, holding the certificate, its chain and its encrypted private key. Split it into the two files with `openssl`, which asks each time for the password the file was exported with. Here the file is `tekstacks.pfx`:
+
+```sh
+openssl pkcs12 -in tekstacks.pfx -nokeys -out certificate.pem
+(umask 077; openssl pkcs12 -in tekstacks.pfx -nocerts -nodes -out key.pem)
+```
+
+The first writes the certificate with its chain, the second the private key, unencrypted, since nothing is there to type a passphrase when Caddy starts. `umask 077` keeps the key readable by you alone from the moment it is written. When `openssl` answers with `unsupported` and `RC2-40-CBC`, the file uses an older encryption: add `-legacy` to both commands.
+
+Copy both into the data root's `caddy/` folder, give them to `PUID` and `PGID` (1000 unless you changed them), make the key readable by its owner only, and remove your own copy of the key:
+
+```sh
+sudo cp certificate.pem key.pem /srv/tekstacks/caddy/
+sudo chown 1000:1000 /srv/tekstacks/caddy/certificate.pem /srv/tekstacks/caddy/key.pem
+sudo chmod 600 /srv/tekstacks/caddy/key.pem
+rm key.pem
+```
+
+Keep the `.pfx` somewhere safe, or delete it once TekStacks serves the certificate.
+
 ## None (behind a proxy)
 
 For when a reverse proxy or load balancer you already run, such as Apache or NGINX, handles HTTPS in front of TekStacks. The proxy in front must handle HTTPS: TekStacks serves plain HTTP and never redirects to HTTPS itself.
@@ -82,12 +104,25 @@ Needs `mod_ssl`, `mod_headers`, `mod_proxy`, `mod_proxy_http` and `mod_proxy_wst
     RequestHeader set X-Forwarded-Proto https
     ProxyPass / http://127.0.0.1:8080/ upgrade=websocket
     ProxyPassReverse / http://127.0.0.1:8080/
+    ProxyTimeout 3600
 </VirtualHost>
 ```
 
 Apache adds `X-Forwarded-Host` and `X-Forwarded-For` on its own. The `unset` line drops any `X-Forwarded-Host` a visitor sends first, so the only one TekStacks sees is Apache's.
 
+`ProxyTimeout` lets a restore or an import run for up to an hour: they finish inside one request after the upload, and Apache gives up on a request after 60 seconds by default, with a 504. Apache accepts uploads up to 1 GB unless `LimitRequestBody` is set lower; keep it at `110M` or more, the largest request TekStacks accepts.
+
 ### NGINX
+
+With the certificate in a `.pfx` file, first split it into the two files the example below names. Each command asks for the password the file was exported with:
+
+```sh
+sudo openssl pkcs12 -in assets.example.com.pfx -nokeys -out /etc/ssl/certs/assets.example.com.pem
+sudo openssl pkcs12 -in assets.example.com.pfx -nocerts -nodes -out /etc/ssl/private/assets.example.com.key
+sudo chmod 600 /etc/ssl/private/assets.example.com.key
+```
+
+The first writes the certificate with its chain; the second writes the private key unencrypted, so NGINX can start without a passphrase, and `chmod 600` leaves it readable by root alone, which is how NGINX reads it. Add `-legacy` to both when `openssl` answers with `unsupported` ([From a .pfx file](#from-a-pfx-file)). Once the server block below is in place, run `sudo nginx -t`, then `sudo systemctl reload nginx`.
 
 ```nginx
 map $http_upgrade $connection_upgrade {
@@ -101,6 +136,8 @@ server {
     ssl_certificate /etc/ssl/certs/assets.example.com.pem;
     ssl_certificate_key /etc/ssl/private/assets.example.com.key;
 
+    client_max_body_size 110m;
+
     location / {
         proxy_pass http://127.0.0.1:8080;
         proxy_http_version 1.1;
@@ -110,9 +147,13 @@ server {
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto https;
         proxy_set_header X-Forwarded-Host $host;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
     }
 }
 ```
+
+`client_max_body_size` lets uploads through up to 110 MB, the largest request TekStacks accepts: NGINX refuses anything over 1 MB by default with a 413, which stops restores, imports and attachments. `proxy_read_timeout` and `proxy_send_timeout` let a restore or an import run for up to an hour: they finish inside one request after the upload, and NGINX gives up on a request after 60 seconds by default, with a 504.
 
 Change `8080` in either when you set `TEKSTACKS_HTTP_PORT`.
 

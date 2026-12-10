@@ -6,7 +6,7 @@ Install TekStacks Community on a server you set up yourself, with PHP, a web ser
 
 ## Requirements
 
-- **PHP 8.4 or newer**, on the command line and for the web server, with these extensions: bcmath, ctype, curl, dom, fileinfo, filter, iconv, intl, mbstring, openssl, pcntl, pdo_mysql, posix, session, simplexml, sodium, tokenizer, xmlreader and zip.
+- **PHP 8.4 or newer**, on the command line and for the web server, with these extensions: bcmath, ctype, curl, dom, fileinfo, filter, iconv, imagick, intl, mbstring, openssl, pcntl, pdo_mysql, posix, session, simplexml, sodium, tokenizer, xmlreader and zip. Imagick reads record photos; for HEIC photos from phones, ImageMagick also needs libheif's HEVC decoder (on Debian, the `libheif-plugin-libde265` package).
 - **MariaDB**, on the same server or another one.
 - **A web server** whose site points at the `public` folder of your TekStacks folder, with a TLS certificate for your address.
 - **Write access** for the web server to `.env`, the `storage` folder and `bootstrap/cache`. Everything else in the TekStacks folder can stay read only to it.
@@ -135,6 +135,7 @@ server {
         fastcgi_pass unix:/run/php/php8.5-fpm.sock;
         fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
         include fastcgi_params;
+        fastcgi_read_timeout 3600s;
     }
 
     location ~ /\.(?!well-known) {
@@ -144,6 +145,8 @@ server {
 ```
 
 Point `ssl_certificate` and `ssl_certificate_key` at your certificate, with its chain, and its key. nginx does not get a certificate by itself: use your own, or one from a tool such as certbot.
+
+`fastcgi_read_timeout` lets a restore or an import run for up to an hour: each finishes inside one request, and nginx gives up waiting on PHP after 60 seconds by default, with a 504.
 
 Uploads up to 100 MB need PHP to accept them too. In PHP's `php.ini` for FPM, set `upload_max_filesize = 100M` and `post_max_size = 110M`, then restart PHP FPM.
 

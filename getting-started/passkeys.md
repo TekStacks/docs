@@ -46,6 +46,8 @@ phone, computer or security key as well if you no longer want it there.
 
 > **Note:** If your company made Microsoft the only way in, passkeys do not sign you in. Admins still use a passkey for
 > break glass recovery (see [Sign in with Microsoft](../people/microsoft-sign-in.md)).
+> An Admin who may need break glass recovery adds a passkey before Microsoft is made the only way in: while it is,
+> no one can add a passkey.
 
 <!-- /cloud -->
 ## Troubleshooting

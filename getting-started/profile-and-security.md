@@ -23,8 +23,15 @@ Open it from your name at the top right, then **Profile and security**. The page
 - **Signed in sessions**: every browser signed in now.
 - **Known browsers**: every browser that has signed in (see [New sign ins](new-sign-ins.md)).
 
-Changing anything here asks for your password first (or a passkey), and you are emailed about every change. With mail
-off, every change is noted in your Inbox instead.
+While a sign in provider is your company's only way in, the page has no **Password**, **Authenticator app** or
+**Passkeys** section: the provider and its own security, such as multi factor authentication, protect your sign in. An
+authenticator app or passkeys you added before are kept.
+
+Changing your name takes no check. Changing your email asks for your password first (or a passkey). So do your
+authenticator app, passkeys, signing out a session and forgetting a browser. While a sign in provider is the only way
+in, signing out a session or forgetting a browser asks instead for a sign in through that provider in the last 15
+minutes, and so does **Sign out every other session** (see [Sign out other browsers](#sign-out-other-browsers)). You
+are emailed about every change. With mail off, every change is noted in your Inbox instead.
 
 ## Requirements
 
@@ -53,6 +60,9 @@ That changes your email to your Microsoft sign in name with no code, since Micro
 > **Note:** When mail is off, no code is sent: your password confirms the change and your email changes at once. Your
 > Inbox notes the change.
 
+> **Note:** When your company signs in through a sign in provider only, your email comes from that provider: the page
+> shows it with no **Change email**. Change it at the provider, and it changes here the next time you sign in.
+
 > **Note:** If an Admin<!-- cloud --> or TekStacks support<!-- /cloud --> asked to change your email, the page says so. It changes only when the new
 > address confirms the link sent to it. Click **Cancel this change** to stop it.
 
@@ -61,12 +71,17 @@ That changes your email to your Microsoft sign in name with no code, since Micro
 1. Under **Password**, enter your **Current password**, a **New password** and **Confirm new password**.
 2. Click **Change password**.
 
-Every other session is signed out.
+Every other session is signed out. While a sign in provider is your company's only way in, there is no **Password**
+section: change your password with the provider.
 
 ## Sign out other browsers
 
 1. Under **Signed in sessions**, find the browser. Each shows its IP address and when it was last active.
 2. Click **Sign out** beside it, or **Sign out every other session**.
+
+> **Note:** When your company signs in through a sign in provider only, signing out a session or forgetting a browser
+> needs a sign in through that provider in the last 15 minutes, not a password. Otherwise click **Sign in again**: this
+> browser is signed out, you sign in through the provider, then come back and try again.
 
 <!-- screenshot: the Signed in sessions and Known browsers sections -->
 
@@ -84,9 +99,12 @@ Your current password is wrong. If you forgot it, sign out and use **Forgot your
 ## FAQ
 
 **Why does the page ask for my password again?**
-Every change to how you sign in confirms it is you first. You are not asked again for a few hours.
+Every change to how you sign in confirms it is you first. You are not asked again for a few hours. While a sign in
+provider is your company's only way in, signing out a session or forgetting a browser asks instead for a sign in
+through that provider, unless you signed in through it in the last 15 minutes.
 
 <!-- cloud -->
 **My company signs in with Microsoft only. Can I change my email?**
-Yes, but use your Microsoft sign in name, or you will not be able to sign in.
+Not here. Your email comes from Microsoft: when your Microsoft sign in name changes, your email follows the next time
+you sign in.
 <!-- /cloud -->

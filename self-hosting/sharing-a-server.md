@@ -16,7 +16,7 @@ Both ways serve TekStacks with a certificate you supply, from your company's own
 - `certificate.pem`: the certificate first, then the intermediate certificate that issued it.
 - `key.pem`: the certificate's private key, unencrypted, since nothing is there to type a passphrase when NGINX or TekStacks starts.
 
-From a public provider, download the certificate with its full chain in PEM format, and the key you made for it.
+From a public provider, download the certificate with its full chain in PEM format, and the key you made for it. A certificate that comes as one `.pfx` file splits into the two with `openssl`, as [From a .pfx file](https.md#from-a-pfx-file) shows.
 
 ### From Active Directory Certificate Services
 

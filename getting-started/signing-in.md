@@ -66,7 +66,8 @@ Open the address your TekStacks runs on. Ask your Admin if you do not know it.
 
 Until you add a passkey or an authenticator app, the home page shows **Skip the emailed code next time** with a
 **Set it up** button. Either option means no more emailed codes. With mail off, the card reads **Protect your sign in**
-instead, since a stolen password alone would be enough.
+instead, since a stolen password alone would be enough. The card stays hidden while you are signed in with <!-- cloud -->Microsoft
+or <!-- /cloud -->single sign on, which already protects your sign in.
 
 ## Signing out
 

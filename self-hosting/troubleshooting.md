@@ -128,6 +128,25 @@ The fix depends on the port:
 - **80 or 443, with TekStacks' own HTTPS.** Before you save the address in the installer, set `TEKSTACKS_HOST_HTTPS_PORT` or `TEKSTACKS_HOST_HTTP_PORT` in `.env` to a free port, such as `TEKSTACKS_HOST_HTTPS_PORT=8443`, then run `docker compose up -d`. The address then carries that port. To change it after the address is saved, follow [How the stack starts](https.md#how-the-stack-starts).
 - **8080.** Set `TEKSTACKS_HTTP_PORT` in `.env` to a free port, such as `TEKSTACKS_HTTP_PORT=8081`, then run `docker compose up -d`. Open the installer on that port, and behind a proxy, forward to it.
 
+## An upload fails with 413 behind a proxy
+
+A restore, an import or an attachment stops part way, and the installer says `The server refused a piece of the upload as too large`. The proxy's access log, or the browser's network tab, shows the 413 (NGINX's error log says `client intended to send too large body`): the proxy refused a request larger than its limit before TekStacks saw it. NGINX allows 1 MB by default. Add this line inside the `server` block, beside `ssl_certificate`:
+
+```nginx
+client_max_body_size 110m;
+```
+
+Then check and load it:
+
+```sh
+sudo nginx -t
+sudo systemctl reload nginx
+```
+
+On Apache, `LimitRequestBody` sets the limit: keep it at `110M` or more.
+
+A restore or an import that uploads, then ends in `504 Gateway Timeout` while the page says to keep it open, hit the proxy's 60 second wait instead. Add `proxy_read_timeout 3600s;` and `proxy_send_timeout 3600s;` to NGINX's `location /` block, or `ProxyTimeout 3600` to Apache's. The [NGINX block](https.md#nginx) in HTTPS and certificates has all three lines.
+
 ## The installer asks for a token again
 
 The installer shows the install token page again, part way through. The right token unlocks the installer in that browser only, for as long as its session lasts, so it asks again in another browser, at another address, or after two hours left idle. Steps you finished are kept: once you paste the token and choose the same way in, the installer goes on from the next step.

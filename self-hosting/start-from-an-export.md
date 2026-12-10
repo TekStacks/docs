@@ -47,6 +47,9 @@ The queue worker, the scheduler and the websocket server start by themselves onc
 Then keep the queue worker, the scheduler and Reverb running, as
 [Keep TekStacks running](bare-metal.md#keep-tekstacks-running) shows.
 
+To restore a backup or start a new install instead, choose **Change install type** below the upload. The steps you
+finished are kept, and an export already uploaded is discarded.
+
 ## The report
 
 The report lists the records brought in for each kind, and anything left out, with why:

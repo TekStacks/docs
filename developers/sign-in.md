@@ -16,13 +16,27 @@ provider by name, whether a company offers one or has one as its only way in.
 $this->app->make(\App\Auth\SignIn\SignInProviders::class)->register(new WidgetSignIn);
 ```
 
-| Call | What it does |
-| --- | --- |
-| `register(SignInProvider $provider)` | Adds a provider. A key that is not lowercase letters, digits and dashes, or that is one of the core's own methods (`password`, `passkey`, `signup`, `recovery`, `demo`), is refused with an `InvalidArgumentException`. A key another provider holds throws `DuplicateModule`. |
-| `find(string $key)` | The provider registered under a key, or null. |
-| `all()` | Every provider, in the order they registered. |
-| `offeredTo(Tenant $tenant)` | The providers a company offers. |
-| `onlyWayIn(?Tenant $tenant)` | The provider that is a company's only way in, or null when passwords and passkeys are open. |
+- **`register(SignInProvider $provider)`**
+
+  Adds a provider. A key that is not lowercase letters, digits and dashes, or that is one of the core's own methods
+  (`password`, `passkey`, `signup`, `recovery`, `demo`), is refused with an `InvalidArgumentException`. A key another
+  provider holds throws `DuplicateModule`.
+
+- **`find(string $key)`**
+
+  The provider registered under a key, or null.
+
+- **`all()`**
+
+  Every provider, in the order they registered.
+
+- **`offeredTo(Tenant $tenant)`**
+
+  The providers a company offers.
+
+- **`onlyWayIn(?Tenant $tenant)`**
+
+  The provider that is a company's only way in, or null when passwords and passkeys are open.
 
 The provider runs its own sign in. When it has found the person, it issues a ticket for them and sends them to the
 company's host, which signs them in once:
@@ -57,6 +71,16 @@ The interface a sign in provider implements.
 | `countsAsStepUp()` | Whether signing in with it counts as the "confirm it is you" check for the Vault and API tokens, for a person with no password or passkey to confirm with. |
 
 Signing in with a provider needs no second step from TekStacks: the provider did its own.
+
+### `LinksAccounts`
+
+An interface a provider that links people's accounts also implements. While such a provider is a company's only way
+in, the company keeps at least one active Admin linked to it: it cannot be turned on without one, and the last one
+cannot be turned off or given another role.
+
+| Method | Returns |
+| --- | --- |
+| `isLinked(User $user)` | Whether the person is linked to an account at the provider that it would sign in today. |
 
 ## Finishing something after a central sign in
 

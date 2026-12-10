@@ -27,7 +27,7 @@ Without mail, TekStacks keeps its notices and reminders in each person's [Inbox]
 
 ## Maps and your privacy
 
-Street maps of your locations are off until you choose a map service. To use OpenStreetMap, add `MAP_PROVIDER=openstreetmap` to TekStacks' `.env`.
+Street maps of your locations, and each location's map link, are off until you choose a map service. To use OpenStreetMap, add `MAP_PROVIDER=openstreetmap` to TekStacks' `.env`.
 
 With OpenStreetMap, your locations' addresses leave your server. TekStacks sends each address to Nominatim to find where it is on the map, and by default that is the public Nominatim server the OpenStreetMap Foundation runs. The map tiles each person sees are loaded by their browser from OpenStreetMap's public tile server, which then sees their IP address and the part of the map they look at. Both public servers allow light use only.
 
@@ -61,7 +61,7 @@ To keep addresses and map views on servers you choose, point TekStacks at your o
 
 ### Recover
 
-- [Recovery](recovery.md): get back in when locked out, after losing the Vault key, after a failed update, or onto a new server.
+- [Recovery](recovery.md): get back in when locked out, after losing the Vault key, after a failed update or onto a new server, and [start over](recovery.md#starting-over) with the old data set aside.
 - [Troubleshooting](troubleshooting.md): from a symptom to its cause and fix, when the app does not start, the queue or mail stops, a certificate or port is wrong, or the installer asks for its token again.
 
 ### Move
