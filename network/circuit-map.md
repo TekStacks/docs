@@ -49,10 +49,10 @@ Click **Street map** to see the same locations on a real map, placed by their ad
 - Click a location to see its address and every circuit at it, including its internet circuits (they have no far end to draw on a street map), with links to each.
 - Click a line to open the circuit.
 
-TekStacks looks up each location's address when it is saved or changed, and keeps the result. A location it cannot place is listed beside the map under **Not placed**, with the reason:
+TekStacks looks up each location's address when it is saved or changed, and keeps the result. A location whose latitude and longitude were entered by hand is placed there instead, and never looked up. A location it cannot place is listed beside the map under **Not placed**, with the reason:
 
 - **No address**: add a street or city to the location (see [Locations](../assets/locations.md)).
-- **Address not found**: check the address for typos and save it again.
+- **Address not found**: check the address for typos and save it again, or enter the location's latitude and longitude on its page (see [Place a location on the map by hand](../assets/locations.md#place-a-location-on-the-map-by-hand)).
 - **Looking up the address**: just saved; reload in a minute.
 
 ## Notes
