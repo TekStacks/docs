@@ -23,8 +23,9 @@ You find these actions in two places:
 2. Click **Assign**. If someone already holds it, the button reads **Reassign**.
 3. In **Assign to**, start typing the employee's name or email and pick them from the list.
 4. In **Going with it**, add the accessories going with it, such as a charger, an untagged dock or a mouse. Press Enter after each one. Suggestions come from your [accessories](accessories.md) list.
-5. Leave **Due back** empty for a regular assignment. Setting a date turns the assignment into a loan (see [Loans](loans.md)).
-6. Add a **Note** if you like, and save.
+5. Leave **Assigned on** empty to record the assignment as of now. If the equipment was assigned before you recorded it, pick the day it was assigned, so its history shows the real date.
+6. Leave **Due back** empty for a regular assignment. Setting a date turns the assignment into a loan (see [Loans](loans.md)).
+7. Add a **Note** if you like, and save.
 
 TekStacks confirms with "Assigned to" and the employee's name. The equipment's status changes to your assigned status, and the page header shows who holds it, since when, and what went with it.
 
@@ -49,6 +50,8 @@ TekStacks confirms with **Checked in**. When accessories are missing, the messag
 <!-- /cloud -->
 
 > **Note:** Checking in equipment held by someone being offboarded ticks the matching collect step on their offboarding checklist. See [Checklists](../people/checklists.md).
+
+> **Note:** **Assigned on** cannot be a day in the future, or a day before the equipment was last checked in. When you pick an earlier day than the current holding started, the current holding is closed at its own start, so the history never shows two holders at once.
 
 > **Note:** Disposed equipment cannot be assigned or checked in. See [Retiring equipment](retiring-equipment.md).
 

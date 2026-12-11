@@ -31,10 +31,21 @@ Click a location to open its page:
 
 1. Open **Configure**, then **Locations**.
 2. Click **Add location**.
-3. Type the name, and anything else you know: the **Address** (street, **Address line 2**, **City**, **State or region**, **Postal code** and **Country**), the **Phone and fax numbers**, the **Branch manager**, **Notes**, and any custom fields for locations.
+3. Type the name, and anything else you know: the **Address** (street, **Address line 2**, **City**, **State or region**, **Postal code** and **Country**), the **Map position**, the **Phone and fax numbers**, the **Branch manager**, **Notes**, and any custom fields for locations.
 4. Save.
 
 You can also add one by name from the **Location** drop down on the equipment form, and fill in the rest later.
+
+### Place a location on the map by hand
+
+TekStacks finds a location on the street map from its address. When it cannot, such as for a tower site, a new building or a rural address, enter where it is yourself:
+
+1. Find the place on any map and copy its latitude and longitude, for example `40.6936, -89.589`.
+2. On the location's page, click **Edit**.
+3. Under **Map position**, type the **Latitude** (-90 to 90) and the **Longitude** (-180 to 180). Give both; up to 7 decimal places are kept.
+4. Save.
+
+Coordinates you enter are kept: changing the address later does not move the location, and the address lookup never replaces them. To go back to placing it by its address, clear both fields and save; TekStacks looks the address up again.
 
 ### Add phone and fax numbers
 
@@ -81,6 +92,9 @@ Click **Edit** on the location's page, or the edit icon on its row in **Configur
 > **Note:** Locations are never deleted, so equipment and history that name one keep its name.
 
 ## Troubleshooting
+
+**A location is listed under Not placed on the street map.**
+Its address is missing or could not be found. Correct the address, or enter its latitude and longitude (see [Place a location on the map by hand](#place-a-location-on-the-map-by-hand)).
 
 **"That is already on the list."**
 A location with that name exists. Check the **Archived** filter if you cannot see it, and restore it.
