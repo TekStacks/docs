@@ -17,7 +17,7 @@ npm run build    # the site, in .vitepress/dist, served under /help/
 
 ## Host your own copy
 
-Clone this repository on the web server, install nvm and the Node version in `.nvmrc`, and point the site's document
+Clone this repository on the web server, install the Node version in `.nvmrc` with nvm, and point the site's document
 root at `.vitepress/dist`. Then run `bin/update` from cron, every few minutes:
 
 ```cron
