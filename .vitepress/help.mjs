@@ -3,6 +3,7 @@
 //
 // Cloud, the default, is the docs plus every packages/*/docs-site overlay in that folder. Community
 // (HELP_SELF_HOSTING=1) is the docs alone, and core pages keep only their own edition's text (edition.mjs).
+// Community also gets a Changelog page made from the TekStacks CHANGELOG.md that HELP_CHANGELOG names (changelog.mjs).
 //
 // The edition's sources are copied into a folder in the one run from, and VitePress runs there. Page and theme
 // component hashes come from paths relative to the build's root, VitePress's own in node_modules among them, so the
@@ -11,6 +12,7 @@ import { spawn } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, watch, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { changelogPage } from './changelog.mjs'
 import { forEdition } from './edition.mjs'
 
 const docsSite = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -71,6 +73,10 @@ const copy = (from, to, overlay) => {
 rmSync(staging, { recursive: true, force: true })
 copy(docsSite, staging, null)
 for (const overlay of overlays) copy(overlay, staging, overlay)
+if (community && process.env.HELP_CHANGELOG) {
+    mkdirSync(join(staging, 'changelog'), { recursive: true })
+    writeFileSync(join(staging, 'changelog', 'index.md'), changelogPage(readFileSync(resolve(process.env.HELP_CHANGELOG), 'utf8')))
+}
 
 // An overlay's sections.json places its sidebar sections: [folder, sidebar text, the folder it follows].
 const sections = overlays.flatMap((overlay) => {

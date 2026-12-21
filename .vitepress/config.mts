@@ -19,9 +19,10 @@ if (!process.env.HELP_EDITION) throw new Error('Build TekStacks Help with npm ru
 const selfHosting = process.env.HELP_EDITION === 'community'
 
 // Where each edition's help points. Cloud's is served at tekstacks.com/help. Community's is built into every install,
-// whose address the build cannot know, so it names no address at all: no canonical or share image, no nav links.
+// whose address the build cannot know, so it names no address at all: no canonical or share image. Its one nav link is
+// the Changelog, when the build has one.
 const addresses = selfHosting
-    ? { site: null, nav: [], footer: 'TekStacks Community, licensed under the GNU Affero General Public License' }
+    ? { site: null, nav: existsSync(join(root, 'changelog', 'index.md')) ? [{ text: 'Changelog', link: '/changelog/' }] : [], footer: 'TekStacks Community, licensed under the GNU Affero General Public License' }
     : {
         site: 'https://tekstacks.com',
         nav: [
@@ -73,7 +74,7 @@ const grouped: Record<string, [string, string[]][]> = {
             'self-hosting/sharing-a-server', 'self-hosting/lite-profile',
             'self-hosting/device-library']],
         ['Run it', ['self-hosting/running-tekstacks', 'self-hosting/updating', 'self-hosting/backup-and-restore',
-            'self-hosting/commands']],
+            'self-hosting/commands', 'self-hosting/help-offline']],
         ['Recover', ['self-hosting/recovery', 'self-hosting/troubleshooting']],
         ['Move', ['self-hosting/moving-to-another-server', 'getting-started/data-export']],
     ],

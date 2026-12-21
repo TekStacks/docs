@@ -84,7 +84,7 @@ provider's `boot()` and call its registration methods. Most return the registry,
 | --- | --- |
 | [Registering a package](packages.md) | `ModuleRegistry`, with the `Module`, `AlwaysOn` and `Setting` it takes |
 | [Routes and schedule](routes-and-schedule.md) | `AdminSide`, `CentralRoutes`, `SignInRedirects`, `ScheduleRegistry`, `NightlyBackup` |
-| [Menus and pages](menus-and-pages.md) | `NavigationRegistry`, `SlotRegistry`, `PageAdditions`, `PageScripts` |
+| [Menus and pages](menus-and-pages.md) | `NavigationRegistry`, `SlotRegistry`, `PageAdditions`, `PageScripts`, `AnalyticsScripts` |
 | [Features and permissions](features-and-permissions.md) | `FeatureRegistry`, `PermissionRegistry`, `OwnedDataRegistry`, `CustomFieldTargets`, `UsageRows` |
 | [Sign in](sign-in.md) | `SignInProviders`, `SignInContinuations`, `TenantResolverChain` |
 | [Company data](company-data.md) | `CompanyCreatedRegistry`, `ExportRegistry`, `NamedKeyRegistry`, `ActorTypes`, `NotificationTargets`, `FileDisks`, `ReservedDomains`, `VaultModes`, `DemoRegistry` |

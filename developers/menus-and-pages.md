@@ -198,3 +198,17 @@ $this->app->make(\App\Frontend\PageScripts::class)->add('packages/widgets/resour
 | `add(string $entry)` | Adds a Vite entry, by its path from the root of the install. Adding one twice adds it once. |
 
 The core's Vite config builds the `resources/js/*.js` and `resources/css/*.css` files of each package in the install's `packages/` folder as entries of their own, so a package that adds a script is placed there and the app's assets are built again after it is added.
+
+### `AnalyticsScripts`
+
+Analytics scripts loaded on every page, the public shared file and QR pages included. Each is served from a route of
+the package's own and loaded as a module (`<script type="module">`); a name with no route loads nothing.
+The core loads no analytics script by default: only a package that registers one adds it.
+
+```php
+$this->app->make(\App\Frontend\AnalyticsScripts::class)->add('stats.script');
+```
+
+| Call | What it does |
+| --- | --- |
+| `add(string $route)` | Adds a script by the name of the route that serves it. Adding one twice adds it once. |

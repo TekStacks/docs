@@ -11,6 +11,8 @@ still holds this one as a submodule at `docs-site/`.
 - Images go in `public/images/` and are linked as `/images/...`.
 - `.vitepress/help.mjs` assembles the edition's pages and runs VitePress; `.vitepress/edition.mjs` handles the
   edition markers.
+- The Changelog page is made at build time from the TekStacks `CHANGELOG.md` (`.vitepress/changelog.mjs`), Community
+  only. It is never written here.
 
 ## Editions
 

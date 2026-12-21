@@ -58,6 +58,7 @@ To keep addresses and map views on servers you choose, point TekStacks at your o
 - [Updating](updating.md): move to a newer release.
 - [Backup and restore](backup-and-restore.md): the nightly backup and restoring an archive.
 - [Commands](commands.md): the commands you run on the server by hand, for Docker compose and bare metal.
+- [Help offline](help-offline.md): clone these guides and preview or build them on your own computer or server.
 
 ### Recover
 

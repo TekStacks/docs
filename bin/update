@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Rebuilds the site in .vitepress/dist from the remote's main when main has moved since the last build, and prints one
+# Rebuilds the site in .vitepress/dist from the remote's main when main, or the TekStacks main its Changelog page comes
+# from (HELP_CORE_REPO, else the TekStacks repository at the origin's host), has moved since the last build, and prints one
 # line saying so. Does nothing, quietly, when it has not or another run is still going. The new build replaces the old
 # one only once it succeeds. Node is the version .nvmrc names, from nvm's versions folder; HELP_BASE is the path the site is served
 # under, / unless set.
@@ -11,8 +12,15 @@ exec 9>"$git_dir/update.lock"
 flock -n 9 || exit 0
 
 git fetch -q origin main
+docs="$(git rev-parse FETCH_HEAD)"
+# The Changelog page comes from CHANGELOG.md on the main of the TekStacks repository beside this one, at the same host.
+core_url="${HELP_CORE_REPO:-$(git remote get-url origin | sed -E 's#/docs(\.git)?/?$#/TekStacks.git#')}"
+git fetch -q --depth 1 "$core_url" main
+core="$(git rev-parse FETCH_HEAD)"
 built="$(cat "$git_dir/update.built" 2>/dev/null || true)"
-[ "$built" != "$(git rev-parse FETCH_HEAD)" ] || exit 0
+[ "$built" != "$docs $core" ] || exit 0
+changelog="$git_dir/update.changelog.md"
+git show "$core:CHANGELOG.md" >"$changelog"
 
 # The newest Node of the major version .nvmrc names, from nvm's versions folder, which cron's PATH does not include.
 want="$(cat .nvmrc)"
@@ -23,10 +31,10 @@ if ! command -v npm >/dev/null || [ "$(node -v | cut -d. -f1)" != "v$want" ]; th
     exit 1
 fi
 
-git merge -q --ff-only FETCH_HEAD
+git merge -q --ff-only "$docs"
 log="$git_dir/update.log"
 rm -rf .vitepress/dist-next .vitepress/dist-old
-if ! { npm ci --no-audit --no-fund && HELP_BASE="${HELP_BASE:-/}" HELP_DIST=.vitepress/dist-next npm run build; } >"$log" 2>&1; then
+if ! { npm ci --no-audit --no-fund && HELP_BASE="${HELP_BASE:-/}" HELP_CHANGELOG="$changelog" HELP_DIST=.vitepress/dist-next npm run build; } >"$log" 2>&1; then
     echo "bin/update: the build of $(git rev-parse --short HEAD) failed, the site is unchanged:" >&2
     tail -20 "$log" >&2
     exit 1
@@ -34,5 +42,5 @@ fi
 [ ! -d .vitepress/dist ] || mv .vitepress/dist .vitepress/dist-old
 mv .vitepress/dist-next .vitepress/dist
 rm -rf .vitepress/dist-old
-git rev-parse HEAD >"$git_dir/update.built"
+echo "$docs $core" >"$git_dir/update.built"
 echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) updated to $(git rev-parse --short HEAD)"
